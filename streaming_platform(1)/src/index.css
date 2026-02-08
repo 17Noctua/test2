@@ -1,0 +1,203 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Atmosphere-First Cinematic: This system is designed to replicate the high-stakes, immersive environment of premium streaming services. The core philosophy focuses on 'Content as Hero,' where the UI recedes into a deep obsidian backdrop to let vibrant thumbnails and video players shine.
+   - Liquid Glass & Depth: We utilize subtle 1px rim-lights and backdrop-blur (12px+) on cards and navigation to create a sense of physical layering. The 'Videas' player integration should feel embedded within a high-gloss container, using micro-shadows to simulate ambient occlusion.
+   - Emotional Impact: By using a high-chroma Netflix-inspired Red against a nearly pure black background, we trigger the 'cinema mode' psychological state in users.
+
+2. TYPOGRAPHY:
+   - Sans (Plus Jakarta Sans): Chosen for its geometric precision and excellent readability at both large display sizes (Hero banners) and tiny metadata scales (Duration, HD/4K badges). It carries a modern SaaS-like professionalism while remaining approachable.
+   - Mono (JetBrains Mono): Reserved exclusively for technical metadata such as timecodes, video bitrates, and specific player parameters within the Videas dashboard interface.
+
+3. COLOR SYSTEM:
+   - The Primary Hue (28°) is a calculated 'Cinnabar Red', providing the aggressive call-to-action power synonymous with entertainment platforms.
+   - --brand mapping: The brand red is mapped directly to --primary and --ring to ensure a cohesive focus state during keyboard navigation.
+   - Dark-first Semantics: Success and Warning states are adjusted for high-contrast on dark backgrounds, using slightly higher chroma to ensure they don't look 'muddy' against the obsidian surface.
+
+4. USAGE GUIDE:
+   - Layout: Use full-width (w-full) containers for the horizontal scrolling rows. The Hero section should utilize a vertical gradient overlay (from transparent to oklch(0.12 0.01 260)) to ensure text legibility over movie posters.
+   - Hover State: Implement a scale(1.1) and z-index elevation on film cards. The transition should be 300ms cubic-bezier(0.4, 0, 0.2, 1) for a premium feel.
+   - Player Integration: The Videas iframe should be wrapped in a container with an aspect-ratio of 16/9 and a subtle 'inner-glow' shadow to blend the edges of the video stream into the UI.
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Plus Jakarta Sans, system-ui, sans-serif;
+  --font-mono: JetBrains Mono, monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.98 0.01 260);
+  --foreground: oklch(0.15 0.02 260);
+  --card: oklch(1.0 0 0);
+  --card-foreground: oklch(0.15 0.02 260);
+  --popover: oklch(1.0 0 0);
+  --popover-foreground: oklch(0.15 0.02 260);
+  --primary: oklch(0.58 0.23 28);
+  --primary-foreground: oklch(0.98 0.01 260);
+  --secondary: oklch(0.92 0.01 260);
+  --secondary-foreground: oklch(0.25 0.02 260);
+  --muted: oklch(0.95 0.01 260);
+  --muted-foreground: oklch(0.45 0.02 260);
+  --accent: oklch(0.92 0.01 260);
+  --accent-foreground: oklch(0.15 0.02 260);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 260);
+  --border: oklch(0.88 0.01 260);
+  --input: oklch(0.88 0.01 260);
+  --ring: oklch(0.58 0.23 28);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.65 0.20 28);
+  --chart-2: oklch(0.55 0.15 200);
+  --chart-3: oklch(0.45 0.12 240);
+  --chart-4: oklch(0.75 0.18 80);
+  --chart-5: oklch(0.60 0.15 160);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.97 0.01 260);
+  --sidebar-foreground: oklch(0.25 0.02 260);
+  --sidebar-primary: oklch(0.58 0.23 28);
+  --sidebar-primary-foreground: oklch(1.0 0 0);
+  --sidebar-accent: oklch(0.92 0.01 260);
+  --sidebar-accent-foreground: oklch(0.15 0.02 260);
+  --sidebar-border: oklch(0.90 0.01 260);
+  --sidebar-ring: oklch(0.58 0.23 28);
+}
+
+.dark {
+  --background: oklch(0.12 0.01 260);
+  --foreground: oklch(0.95 0.01 260);
+  --card: oklch(0.16 0.01 260);
+  --card-foreground: oklch(0.95 0.01 260);
+  --popover: oklch(0.14 0.01 260);
+  --popover-foreground: oklch(0.95 0.01 260);
+  --primary: oklch(0.55 0.23 27);
+  --primary-foreground: oklch(0.98 0.01 260);
+  --secondary: oklch(0.22 0.02 260);
+  --secondary-foreground: oklch(0.95 0.01 260);
+  --muted: oklch(0.18 0.02 260);
+  --muted-foreground: oklch(0.70 0.02 260);
+  --accent: oklch(0.25 0.03 260);
+  --accent-foreground: oklch(0.98 0.01 260);
+  --destructive: oklch(0.50 0.21 25);
+  --destructive-foreground: oklch(0.95 0.01 260);
+  --border: oklch(0.24 0.02 260);
+  --input: oklch(0.24 0.02 260);
+  --ring: oklch(0.55 0.23 27);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.55 0.23 27);
+  --chart-2: oklch(0.45 0.18 200);
+  --chart-3: oklch(0.65 0.15 160);
+  --chart-4: oklch(0.75 0.20 85);
+  --chart-5: oklch(0.60 0.18 30);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.10 0.01 260);
+  --sidebar-foreground: oklch(0.90 0.01 260);
+  --sidebar-primary: oklch(0.55 0.23 27);
+  --sidebar-primary-foreground: oklch(0.98 0.01 260);
+  --sidebar-accent: oklch(0.18 0.02 260);
+  --sidebar-accent-foreground: oklch(0.95 0.01 260);
+  --sidebar-border: oklch(0.18 0.02 260);
+  --sidebar-ring: oklch(0.55 0.23 27);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
